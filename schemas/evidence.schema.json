@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"SOFI Evidence Record",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","task_id","kind","description","result","source","captured_at"],
+  "properties":{
+    "schema_version":{"const":"1.0"},
+    "task_id":{"type":"string"},
+    "kind":{"enum":["TEST","REVIEW","SCREENSHOT","TRACE","BUILD","SECURITY_SCAN","DEPLOYMENT","DECISION"]},
+    "description":{"type":"string","minLength":5},
+    "result":{"enum":["PASS","FAIL","WARN","NOT_RUN","INFO"]},
+    "source":{"type":"string","minLength":1},
+    "commit_sha":{"type":"string"},
+    "artifact_uri":{"type":"string"},
+    "captured_at":{"type":"string","format":"date-time"},
+    "redaction_confirmed":{"type":"boolean","default":false}
+  }
+}
