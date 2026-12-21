@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"SOFI Task",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","task_id","objective","scope","risk","accountable_owner","role_id","acceptance_criteria","verification_plan","status"],
+  "properties":{
+    "schema_version":{"const":"1.0"},
+    "task_id":{"type":"string","pattern":"^[A-Z][A-Z0-9]+-[0-9]+$"},
+    "objective":{"type":"string","minLength":12},
+    "scope":{"type":"array","items":{"type":"string"},"minItems":1},
+    "exclusions":{"type":"array","items":{"type":"string"},"default":[]},
+    "risk":{"enum":["R0","R1","R2","R3"]},
+    "accountable_owner":{"type":"string","minLength":1},
+    "role_id":{"type":"string","minLength":1},
+    "dependencies":{"type":"array","items":{"type":"string"},"default":[]},
+    "allowed_paths":{"type":"array","items":{"type":"string"},"default":[]},
+    "acceptance_criteria":{"type":"array","items":{"type":"string"},"minItems":1},
+    "verification_plan":{"type":"array","items":{"type":"string"},"minItems":1},
+    "artifacts":{"type":"array","items":{"type":"string"},"default":[]},
+    "status":{"enum":["DISCOVERY","READY","ASSIGNED","IN_PROGRESS","REVIEW","QA","BLOCKED","DONE","CANCELLED"]}
+  }
+}
