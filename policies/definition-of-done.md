@@ -1,0 +1,2 @@
+# Definition of Done
+A task is done only when acceptance criteria have evidence; changes are scoped, reviewed, and documented; required static/unit/integration/contract/E2E checks pass; security/privacy/accessibility are assessed; migrations and recovery are documented; critical/high findings are resolved or formally excepted; operational impact is addressed; artifacts and decisions are linked; and handoff is complete. Not run is not pass. Merge is not proof of deployment.
