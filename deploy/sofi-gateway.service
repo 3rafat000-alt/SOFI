@@ -1,0 +1,21 @@
+[Unit]
+Description=SOFI Arabic Gateway
+After=network.target
+[Service]
+Type=simple
+User=sofi
+Group=sofi
+WorkingDirectory=/opt/sofi
+EnvironmentFile=-/etc/sofi/gateway.env
+Environment=SOFI_HOST=127.0.0.1
+Environment=SOFI_PORT=8765
+Environment=SOFI_STATE_DIR=/var/lib/sofi
+ExecStart=/opt/sofi/.venv/bin/python -m sofi.cli serve
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sofi
+[Install]
+WantedBy=multi-user.target
